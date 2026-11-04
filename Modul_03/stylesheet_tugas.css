@@ -1,0 +1,58 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: pink;
+    margin: 0;
+    padding: 20px;
+}
+
+.header {
+    background-color: coral;
+    padding: 10px;
+    text-align: center;
+}
+
+h2 {
+    color: darkred;
+}
+
+article {
+    background-color: white;
+    padding: 10px;
+    margin-top: 20px;
+    border: 1px solid black;
+}
+
+.tentang {
+    display: flex;
+    align-items: center;
+}
+
+.foto {
+    width: 150px;
+    margin-right: 20px;
+}
+
+th {
+    background-color: coral;
+    padding: 5px;
+}
+
+td {
+    padding: 5px;
+}
+
+a:hover {
+    color: red;
+}
+
+.footer {
+    background-color: coral;
+    padding: 10px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .tentang {
+        flex-direction: column;
+    }
+}
