@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Alumni UNIKU</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background-color: lightblue; 
+            margin: 0; 
+            padding: 20px; }
+        h1 { 
+            color: darkblue; 
+            text-align: center; }
+        #cari { 
+            display: block; 
+            width: 50%; 
+            margin: 20px auto 10px; 
+            padding: 10px; 
+            border: 3px solid darkblue; }
+        .tombol { 
+            text-align: center; }
+        .tombol button { 
+            background-color: darkblue; 
+            color: white; 
+            border: none; 
+            padding: 10px 20px;
+            margin: 0 5px; 
+            cursor: pointer; 
+            font-size: 16px; }
+        #info { 
+            text-align: center; 
+            color: darkblue; }
+        .daftar { 
+            display: flex; 
+            flex-wrap: wrap; 
+            justify-content: center; }
+        .kartu { 
+            width: 200px; 
+            background-color: white; 
+            border: 5px solid black; 
+            padding: 20px;
+            margin: 10px; 
+            text-align: center; 
+            transition: background-color 0.5s ease; }
+        .foto { 
+            width: 100px; 
+            height: 100px; 
+            margin: 0 auto 10px; 
+            background-color: darkblue;
+            color: white; 
+            font-size: 40px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; }
+        .kartu h3 { 
+            margin: 0; 
+            color: darkred; }
+        @media (max-width: 600px) { 
+            #cari { 
+                width: 90%; } }
+    </style>
+</head>
+<body>
+    <h1>Web Alumni UNIKU</h1>
+    <input type="text" id="cari" placeholder="Ketik nama atau jurusan lengkap...">
+    <div class="tombol">
+        <button id="tombolCari">Cari</button>
+        <button id="tombolSemua">Tampilkan Semua</button>
+    </div>
+    <p id="info">Menampilkan 4 alumni</p>
+
+    <div class="daftar">
+        <div class="kartu" id="alumni1">
+            <div class="foto">D</div>
+            <h3>Dede Irawan</h3>
+            <p>Sistem Informasi</p>
+        </div>
+        <div class="kartu" id="alumni2">
+            <div class="foto">H</div>
+            <h3>Heri Gustaman</h3>
+            <p>Teknik Informatika</p>
+        </div>
+        <div class="kartu" id="alumni3">
+            <div class="foto">W</div>
+            <h3>Wawan Setiawan</h3>
+            <p>Desain Komunikasi Visual</p>
+        </div>
+        <div class="kartu" id="alumni4">
+            <div class="foto">A</div>
+            <h3>Aah Sumiah</h3>
+            <p>Sistem Informasi</p>
+        </div>
+    </div>
+
+    <script>
+        let alumni = [
+            { nama: "Dede Irawan", jurusan: "Sistem Informasi" },
+            { nama: "Heri Gustaman", jurusan: "Teknik Informatika" },
+            { nama: "Wawan Setiawan", jurusan: "Desain Komunikasi Visual" },
+            { nama: "Aah Sumiah", jurusan: "Sistem Informasi" }
+        ];
+
+        // 1. Efek hover pada profil alumni
+        for (let i = 0; i < alumni.length; i++) {
+            let profil = document.getElementById("alumni" + (i + 1));
+
+            profil.addEventListener("mouseenter", function (event) {
+                event.target.style.backgroundColor = "pink";
+            });
+
+            profil.addEventListener("mouseleave", function (event) {
+                event.target.style.backgroundColor = "white";
+            });
+        }
+
+        // 2. Pencarian berdasarkan nama atau jurusan
+        document.getElementById("tombolCari").addEventListener("click", function () {
+            let kata = document.getElementById("cari").value;
+            let jumlah = 0;
+
+            for (let i = 0; i < alumni.length; i++) {
+                let profil = document.getElementById("alumni" + (i + 1));
+
+                if (kata === "" || kata === alumni[i].nama || kata === alumni[i].jurusan) {
+                    profil.style.display = "block";
+                    jumlah++;
+                } else {
+                    profil.style.display = "none";
+                }
+            }
+
+            if (jumlah === 0) {
+                document.getElementById("info").innerHTML = "Alumni tidak ditemukan";
+            } else {
+                document.getElementById("info").innerHTML = "Menampilkan " + jumlah + " alumni";
+            }
+        });
+
+        // Tampilkan semua alumni lagi
+        document.getElementById("tombolSemua").addEventListener("click", function () {
+            document.getElementById("cari").value = "";
+            for (let i = 0; i < alumni.length; i++) {
+                document.getElementById("alumni" + (i + 1)).style.display = "block";
+            }
+            document.getElementById("info").innerHTML = "Menampilkan " + alumni.length + " alumni";
+        });
+    </script>
+</body>
+</html>
